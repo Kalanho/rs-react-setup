@@ -12,13 +12,15 @@ interface WeatherCardProps {
 export function WeatherCard({ name, temp, code, units, onAdd }: WeatherCardProps) {
   const symbol = units === 'metric' ? '°C' : '°F';
   return (
-    <div>
-      <h2>{name}</h2>
-      <p>
-        {Math.round(temp)}
-        {symbol} — {weatherCodeToText(code)}
-      </p>
-      <button onClick={onAdd}>Add to saved</button>
+    <div className="weather-card">
+      <div>
+        <h2>{name}</h2>
+        <p>
+          {Math.round(temp)}
+          {symbol} — {weatherCodeToText(code)}
+        </p>
+        <button onClick={onAdd}>Add to saved</button>
+      </div>
     </div>
   );
 }

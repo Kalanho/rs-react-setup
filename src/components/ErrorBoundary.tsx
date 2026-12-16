@@ -21,7 +21,7 @@ export class ErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div>
+        <div className="error-boundary">
           <h2>Something went wrong.</h2>
           <button onClick={() => this.setState({ hasError: false })}>Try again</button>
         </div>

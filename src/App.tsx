@@ -2,7 +2,7 @@ import { useEffect, useReducer } from 'react';
 import { SearchBar } from './components/SearchBar';
 import { WeatherCard } from './components/WeatherCard';
 import { SavedLocations } from './components/SavedLocations';
-import { ThrowError } from './components/ThrowError';
+
 import { fetchWeather } from './api/weatherApi';
 import { useLocalStorage } from './hooks/useLocalStorage';
 import { useWeatherSearch } from './hooks/useWeatherSearch';
@@ -63,7 +63,6 @@ export function App() {
         onRemove={handleRemove}
         onRefetch={handleRefetch}
       />
-      <ThrowError />
     </main>
   );
 }

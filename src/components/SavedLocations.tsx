@@ -8,26 +8,34 @@ interface SavedLocationsProps {
 }
 
 export function SavedLocations({ locations, onRemove, onRefetch }: SavedLocationsProps) {
-  if (locations.length === 0) return <p>No saved locations yet.</p>;
+  if (locations.length === 0) {
+    return (
+      <div className="saved-locations">
+        <p>No saved locations yet.</p>
+      </div>
+    );
+  }
 
   return (
-    <ul>
-      {locations.map((loc) => (
-        <li key={loc.id}>
-          <strong>{loc.name}</strong>
-          {loc.status === 'loading' && <span> — Loading...</span>}
-          {loc.status === 'error' && <span> — {loc.error ?? 'Failed'}</span>}
-          {loc.status === 'success' && loc.weather && (
-            <span>
-              {' '}
-              — {Math.round(loc.weather.tempC)}°{loc.units === 'metric' ? 'C' : 'F'} (
-              {weatherCodeToText(loc.weather.code)})
-            </span>
-          )}
-          <button onClick={() => onRefetch(loc.id)}>Refetch</button>
-          <button onClick={() => onRemove(loc.id)}>Remove</button>
-        </li>
-      ))}
-    </ul>
+    <div className="saved-locations">
+      <ul>
+        {locations.map((loc) => (
+          <li key={loc.id}>
+            <strong>{loc.name}</strong>
+            {loc.status === 'loading' && <span> — Loading...</span>}
+            {loc.status === 'error' && <span> — {loc.error ?? 'Failed'}</span>}
+            {loc.status === 'success' && loc.weather && (
+              <span>
+                {' '}
+                — {Math.round(loc.weather.tempC)}°{loc.units === 'metric' ? 'C' : 'F'} (
+                {weatherCodeToText(loc.weather.code)})
+              </span>
+            )}
+            <button onClick={() => onRefetch(loc.id)}>Refetch</button>
+            <button onClick={() => onRemove(loc.id)}>Remove</button>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 }
