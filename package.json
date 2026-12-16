@@ -16,10 +16,10 @@
     "coverage": "vitest run --coverage",
     "verify:harness": "node scripts/verify-harness.mjs",
     "instructions:sync": "node scripts/sync-instructions.mjs",
-    "prepare": "husky"
+    "prepare": "husky",
+    "preinstall": "npx only-allow pnpm"
   },
   "dependencies": {
-    "22": "^0.0.0",
     "react": "^19.3.0",
     "react-dom": "^19.3.0"
   },
@@ -34,7 +34,7 @@
     "husky": "^9.1.7",
     "jsdom": "^30.0.1",
     "oxfmt": "^0.67.0",
-    "oxlint": "^1.97.0",
+    "oxlint": "^1.82.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.0",
     "vitest": "^5.0.0"
@@ -42,7 +42,7 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@10.15.0",
+  "packageManager": "pnpm@12.4.1",
   "aiCoaching": {
     "task": "Task 1",
     "note": "This repo uses an AI coaching harness. See CLAUDE.md. Do not disarm it; integrity is checked by scripts/verify-harness.mjs.",
