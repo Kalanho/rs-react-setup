@@ -1,5 +1,4 @@
-import type { GeocodingResponse, ForecastResponse, Units } from '../types/weather';
-
+import type { GeocodingResponse, GeocodingResult, ForecastResponse, Units } from '../types/weather';
 const GEO_URL = 'https://geocoding-api.open-meteo.com/v1/search';
 const FORECAST_URL = 'https://api.open-meteo.com/v1/forecast';
 
@@ -45,4 +44,14 @@ export function weatherCodeToText(code: number): string {
   if (code <= 82) return 'Showers';
   if (code <= 99) return 'Thunderstorm';
   return 'Unknown';
+}
+export async function searchCities(
+  query: string,
+  signal?: AbortSignal,
+): Promise<GeocodingResult[]> {
+  const url = `${GEO_URL}?name=${encodeURIComponent(query)}&count=5&language=en&format=json`;
+  const res = await fetch(url, { signal });
+  if (!res.ok) return [];
+  const data = (await res.json()) as GeocodingResponse;
+  return data.results ?? [];
 }
