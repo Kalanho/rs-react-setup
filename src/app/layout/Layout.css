@@ -1,0 +1,38 @@
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+}
+
+.layout__header {
+  border-bottom: 1px solid #ddd;
+  padding: 0.75rem 1.5rem;
+}
+
+.layout__nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.layout__nav a {
+  text-decoration: none;
+  color: #333;
+}
+
+.layout__nav a.active {
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.layout__main {
+  flex: 1;
+  padding: 1.5rem;
+}
+
+.layout__footer {
+  border-top: 1px solid #ddd;
+  padding: 0.75rem 1.5rem;
+  font-size: 0.875rem;
+  color: #666;
+}
