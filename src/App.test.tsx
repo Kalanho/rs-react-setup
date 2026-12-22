@@ -1,11 +1,27 @@
 import { render, screen } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { App } from './App';
+import { EMPTY_RESPONSE } from './types/character';
 
 describe('App', () => {
-  it('renders the shared layout navigation', () => {
+  beforeEach(() => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        ok: true,
+        status: 200,
+        json: () => Promise.resolve(EMPTY_RESPONSE),
+      }),
+    );
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('renders the shared layout navigation', async () => {
     render(<App />);
-    expect(screen.getByRole('link', { name: /characters/iu })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: /characters/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
   });
 });

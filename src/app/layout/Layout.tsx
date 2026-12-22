@@ -1,10 +1,11 @@
 import { NavLink, Outlet } from 'react-router-dom';
+import './Layout.css';
 
 export function Layout() {
   return (
-    <div className="app-layout">
-      <header className="app-header">
-        <nav aria-label="navigation" className="app-nav">
+    <div className="layout">
+      <header className="layout__header">
+        <nav className="layout__nav" aria-label="Main navigation">
           <NavLink to="/" end>
             Characters
           </NavLink>
@@ -12,11 +13,11 @@ export function Layout() {
         </nav>
       </header>
 
-      <main className="app-main">
+      <main className="layout__main">
         <Outlet />
       </main>
 
-      <footer className="app-footer">
+      <footer className="layout__footer">
         <span>RS School React · Task 2 — Routing</span>
       </footer>
     </div>
