@@ -1,11 +1,15 @@
 import { BrowserRouter, Routes, Route, Link } from 'react-router';
+import { Header } from './components/Header';
 import { CartFlyout } from './components/CartFlyout';
 import { CatalogPage } from './pages/CatalogPage';
 import { AboutPage } from './pages/AboutPage';
 
+const basename = import.meta.env.PROD ? '/rs-react-setup' : '';
+
 export function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={basename}>
+      <Header />
       <nav>
         <Link to="/">Catalog</Link> | <Link to="/about">About</Link>
       </nav>

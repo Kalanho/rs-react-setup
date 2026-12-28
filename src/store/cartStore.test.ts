@@ -28,7 +28,7 @@ describe('cartStore', () => {
     useCartStore.getState().addItem({ id: 1, title: 'A', price: 10 });
     useCartStore.getState().addItem({ id: 2, title: 'B', price: 20 });
     useCartStore.getState().updateQuantity(1, 3);
-    const total = useCartStore.getState().items.reduce((s, i) => s + i.price * i.quantity, 0);
+    const total = useCartStore.getState().items.reduce((s, iu) => s + iu.price * iu.quantity, 0);
     expect(total).toBe(50);
   });
 });
