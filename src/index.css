@@ -1,0 +1,9 @@
+[data-testid='cart-flyout'] {
+  position: sticky;
+  top: 0;
+  float: right;
+  width: 280px;
+  padding: 1rem;
+  border: 1px solid #ccc;
+  background: var(--bg, #fff);
+}
