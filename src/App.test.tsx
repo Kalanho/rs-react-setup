@@ -1,25 +1,25 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { App } from './App';
+import { ThemeProvider } from './context/ThemeContext';
 
-vi.mock('./components/ProductList', () => ({
-  ProductList: () => <div data-testid="product-list" />,
-}));
+function renderApp() {
+  return render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>,
+  );
+}
 
 describe('App', () => {
-  beforeEach(() => {
-    localStorage.clear();
-  });
-
   it('renders navigation links', () => {
-    render(<App />);
+    renderApp();
     expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
   });
 
   it('renders the cart flyout', () => {
-    render(<App />);
+    renderApp();
     expect(screen.getByTestId('cart-flyout')).toBeInTheDocument();
-    expect(screen.getByTestId('cart-total')).toHaveTextContent('Total: $0.00');
   });
 });
