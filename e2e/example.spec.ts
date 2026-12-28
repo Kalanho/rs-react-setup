@@ -15,13 +15,19 @@ async function openApp(page: Page) {
 test.describe('Mini-shop', () => {
   test('add to cart updates count', async ({ page }) => {
     await openApp(page);
-    await page.getByRole('button', { name: /add to cart/i }).first().click();
+    await page
+      .getByRole('button', { name: /add to cart/i })
+      .first()
+      .click();
     await expect(page.getByTestId('cart-flyout')).toContainText('Cart (1)');
   });
 
   test('change quantity updates total', async ({ page }) => {
     await openApp(page);
-    await page.getByRole('button', { name: /add to cart/i }).first().click();
+    await page
+      .getByRole('button', { name: /add to cart/i })
+      .first()
+      .click();
     await page.getByRole('button', { name: '+' }).click();
     await expect(page.getByTestId('qty-1')).toHaveText('2');
     await expect(page.getByTestId('cart-total')).toContainText('$20.00');
@@ -29,7 +35,10 @@ test.describe('Mini-shop', () => {
 
   test('cart persists across navigation', async ({ page }) => {
     await openApp(page);
-    await page.getByRole('button', { name: /add to cart/i }).first().click();
+    await page
+      .getByRole('button', { name: /add to cart/i })
+      .first()
+      .click();
     await page.getByRole('link', { name: /about/i }).click();
     await page.getByRole('link', { name: /catalog/i }).click();
     await expect(page.getByTestId('cart-flyout')).toContainText('Cart (1)');
