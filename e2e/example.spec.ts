@@ -6,17 +6,19 @@ const PRODUCTS = [
 ];
 
 async function openApp(page: Page) {
-  await page.route('**/products', (route) => route.fulfill({ json: PRODUCTS }));
+  await page.route('**/products*', (route) => route.fulfill({ json: PRODUCTS }));
   await page.goto('/');
+  await page.waitForLoadState('networkidle');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
+  await page.waitForLoadState('networkidle');
 }
 
 test.describe('Mini-shop', () => {
   test('add to cart updates count', async ({ page }) => {
     await openApp(page);
     await page
-      .getByRole('button', { name: /add to cart/i })
+      .getByRole('button', { name: /add to cart/iu })
       .first()
       .click();
     await expect(page.getByTestId('cart-flyout')).toContainText('Cart (1)');
@@ -25,10 +27,10 @@ test.describe('Mini-shop', () => {
   test('change quantity updates total', async ({ page }) => {
     await openApp(page);
     await page
-      .getByRole('button', { name: /add to cart/i })
+      .getByRole('button', { name: /add to cart/iu })
       .first()
       .click();
-    await page.getByRole('button', { name: '+' }).click();
+    await page.getByRole('button', { name: '+' }).first().click();
     await expect(page.getByTestId('qty-1')).toHaveText('2');
     await expect(page.getByTestId('cart-total')).toContainText('$20.00');
   });
@@ -36,11 +38,11 @@ test.describe('Mini-shop', () => {
   test('cart persists across navigation', async ({ page }) => {
     await openApp(page);
     await page
-      .getByRole('button', { name: /add to cart/i })
+      .getByRole('button', { name: /add to cart/iu })
       .first()
       .click();
-    await page.getByRole('link', { name: /about/i }).click();
-    await page.getByRole('link', { name: /catalog/i }).click();
+    await page.getByRole('link', { name: /about/iu }).click();
+    await page.getByRole('link', { name: /catalog/iu }).click();
     await expect(page.getByTestId('cart-flyout')).toContainText('Cart (1)');
   });
 
@@ -48,7 +50,7 @@ test.describe('Mini-shop', () => {
     await openApp(page);
     const html = page.locator('html');
     await expect(html).toHaveAttribute('data-theme', 'light');
-    await page.getByRole('button', { name: /toggle theme/i }).click();
+    await page.getByRole('button', { name: /toggle theme/iu }).click();
     await expect(html).toHaveAttribute('data-theme', 'dark');
   });
 });
