@@ -14,7 +14,7 @@ export function App() {
       <Snowfall />
       <Header />
       <nav>
-        <Link to="/">Catalog</Link> | <Link to="/about">About</Link>
+        <Link to="/">Catalog</Link>
       </nav>
       <main>
         <Routes>

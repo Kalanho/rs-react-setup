@@ -15,7 +15,6 @@ describe('App', () => {
   it('renders navigation links', () => {
     renderApp();
     expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /about/iu })).toBeInTheDocument();
   });
 
   it('renders the cart flyout', () => {

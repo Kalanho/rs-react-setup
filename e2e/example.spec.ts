@@ -30,6 +30,9 @@ test.describe('Mini-shop', () => {
       .getByRole('button', { name: /add to cart/iu })
       .first()
       .click();
+
+    await page.getByRole('button', { name: /toggle cart/iu }).click();
+
     await page.getByRole('button', { name: '+' }).first().click();
     await expect(page.getByTestId('qty-1')).toHaveText('2');
     await expect(page.getByTestId('cart-total')).toContainText('$20.00');
@@ -41,8 +44,11 @@ test.describe('Mini-shop', () => {
       .getByRole('button', { name: /add to cart/iu })
       .first()
       .click();
-    await page.getByRole('link', { name: /about/iu }).click();
-    await page.getByRole('link', { name: /catalog/iu }).click();
+
+    await page.goto('/about');
+    await page.goto('/');
+
+    await page.getByRole('button', { name: /toggle cart/iu }).click();
     await expect(page.getByTestId('cart-flyout')).toContainText('Cart (1)');
   });
 
