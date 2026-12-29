@@ -1,9 +1,145 @@
-[data-testid='cart-flyout'] {
-  position: sticky;
-  top: 0;
-  float: right;
-  width: 280px;
+:root {
+  --bg: #fdf6ec;
+  --text: #2b2b2b;
+  --accent: #c0392b;
+  --accent-2: #1e6f5c;
+  --card: #ffffff;
+  --border: #e5d6c5;
+}
+
+[data-theme='dark'] {
+  --bg: #0f1a17;
+  --text: #e8f5ef;
+  --accent: #ff6b6b;
+  --accent-2: #2dd4bf;
+  --card: #16241f;
+  --border: #2a3b34;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+  min-height: 100vh;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 1.5rem;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.2);
+}
+
+header button {
+  font-size: 1.5rem;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+header button:hover {
+  transform: scale(1.1) rotate(15deg);
+}
+
+nav {
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+nav a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 8px;
+  transition: background 0.2s ease;
+}
+
+nav a:hover {
+  background: rgba(192, 57, 43, 0.1);
+}
+
+main {
+  padding: 1rem 1.5rem 6rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 1rem;
+}
+
+li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   padding: 1rem;
-  border: 1px solid #ccc;
-  background: var(--bg, #fff);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+li:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+button {
+  cursor: pointer;
+  font-family: inherit;
+}
+
+li button,
+main button {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1rem;
+  font-weight: 600;
+  transition:
+    background 0.2s ease,
+    transform 0.1s ease;
+}
+
+li button:hover,
+main button:hover {
+  background: var(--accent-2);
+}
+
+li button:active,
+main button:active {
+  transform: scale(0.97);
+}
+header,
+nav,
+main,
+aside {
+  position: relative;
+  z-index: 2;
 }
