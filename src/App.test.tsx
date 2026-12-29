@@ -1,11 +1,24 @@
+import { describe, it, expect } from 'vitest';
 import { render, screen } from '@testing-library/react';
 import { App } from './App';
+import { ThemeProvider } from './context/ThemeContext';
 
-// Smoke test — proves the Vitest + RTL + jsdom + jest-dom setup works.
-// Replace / expand with real behavior tests as you build the app (see docs/TASK.md, Feature 8).
+function renderApp() {
+  return render(
+    <ThemeProvider>
+      <App />
+    </ThemeProvider>,
+  );
+}
+
 describe('App', () => {
-  it('renders the starting heading', () => {
-    render(<App />);
-    expect(screen.getByRole('heading', { name: /mini-shop/iu })).toBeInTheDocument();
+  it('renders navigation links', () => {
+    renderApp();
+    expect(screen.getByRole('link', { name: /catalog/iu })).toBeInTheDocument();
+  });
+
+  it('renders the cart flyout', () => {
+    renderApp();
+    expect(screen.getByTestId('cart-flyout')).toBeInTheDocument();
   });
 });

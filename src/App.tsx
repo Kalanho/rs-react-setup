@@ -1,20 +1,26 @@
-/**
- * Placeholder starting point.
- *
- * This is a coaching starter, not a finished app. Do NOT ask the AI to build the
- * whole Mini-shop here — read docs/TASK.md, plan the approach with your assistant, and
- * build it in small, understood steps. Replace this component as you go, and
- * record each decision in CHANGELOG.md.
- */
+import { BrowserRouter, Routes, Route, Link } from 'react-router';
+import { Header } from './components/Header';
+import { CartFlyout } from './components/CartFlyout';
+import { CatalogPage } from './pages/CatalogPage';
+import { Snowfall } from './components/Snowfall';
+import './index.css';
+
+const basename = import.meta.env.PROD ? '/rs-react-setup' : '';
+
 export function App() {
   return (
-    <main>
-      <h1>Mini-shop — start here</h1>
-      <p>
-        Open <code>docs/TASK.md</code> for the requirements, then work through them with your AI
-        assistant as a coach (see <code>AGENTS.md</code>). Log every decision in{' '}
-        <code>CHANGELOG.md</code>.
-      </p>
-    </main>
+    <BrowserRouter basename={basename}>
+      <Snowfall />
+      <Header />
+      <nav>
+        <Link to="/">Catalog</Link>
+      </nav>
+      <main>
+        <Routes>
+          <Route path="/" element={<CatalogPage />} />
+        </Routes>
+      </main>
+      <CartFlyout />
+    </BrowserRouter>
   );
 }
