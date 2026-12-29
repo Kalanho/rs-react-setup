@@ -6,7 +6,7 @@ import { AboutPage } from './pages/AboutPage';
 import { Snowfall } from './components/Snowfall';
 import './index.css';
 
-const basename = import.meta.env.PROD ? '/rs-react-setup' : '';
+const basename = import.meta.env.PROD ? '/rs-react-setup/' : '';
 
 export function App() {
   return (
