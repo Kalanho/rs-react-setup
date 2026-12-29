@@ -17,9 +17,14 @@ export function ProductList() {
     <ul>
       {products.map((p) => (
         <li key={p.id}>
-          <span>{p.title}</span>
-          <span>${p.price}</span>
-          <button onClick={() => addItem({ id: p.id, title: p.title, price: p.price })}>
+          <img src={p.image} alt={p.title} width={80} height={80} loading="lazy" />
+          <div className="product-info">
+            <span className="product-title">{p.title}</span>
+            <span className="product-price">${p.price}</span>
+          </div>
+          <button
+            onClick={() => addItem({ id: p.id, title: p.title, price: p.price, image: p.image })}
+          >
             Add to cart
           </button>
         </li>
